@@ -20,9 +20,10 @@ Ein lokaler Assistent, der Fragen zu eigenen Dokumenten beantwortet.
 - think: false und num-predict: 300: schnellere, begrenzte Antworten.
 - SimpleVectorStore: Es ist keine separate Datenbank nötig, das ist gut zum Lernen. Später kann zum Beispiel PGvector verwendet werden.
 - Chunking (200 Token): Kleine Textstücke liefern genauere Treffer als ganze Dateien.
+- Systemanweisung (defaultSystem): Das Modell soll nur anhand der Dokumente antworten, damit es nichts erfindet.
 
 ## Aktueller Stand
-Der Endpunkt /api/chat nimmt eine Frage entgegen und liefert die Antwort des lokalen Modells. Beim Start liest die Klasse DocumentIngestion alle Markdown-Dateien aus dem Ordner docs, teilt sie in kleine Textstücke (Chunks) und speichert sie als Vektoren im SimpleVectorStore. Die Vektoren liegen im Arbeitsspeicher und werden bei jedem Start neu erzeugt. Als Nächstes wird die Suche im Vector Store mit dem Chat verbunden, damit die Antworten auf den Dokumenten beruhen.
+Der Assistent beantwortet Fragen anhand der eigenen Dokumente. Beim Start liest die Klasse DocumentIngestion alle Markdown-Dateien aus dem Ordner docs, teilt sie in Chunks und speichert sie als Vektoren im SimpleVectorStore. Der Endpunkt /api/chat nutzt den QuestionAnswerAdvisor: Er sucht zur Frage die ähnlichsten Chunks und gibt sie zusammen mit der Frage an das Modell. Fragen, die nicht in den Dokumenten stehen, beantwortet das Modell ehrlich mit "nicht enthalten". Die Vektoren liegen im Arbeitsspeicher und werden bei jedem Start neu erzeugt.
 
 ## Aufgetretene Probleme
 - Maven-Import in IntelliJ schlug fehl. Lösung: das mitgelieferte Maven (Bundled) verwenden.
