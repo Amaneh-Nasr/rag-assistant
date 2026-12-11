@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: rag-assistant
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3.5:4b
+        temperature: 0.3
+        think: false
+        num-predict: 300
+      embedding:
+        model: bge-m3
