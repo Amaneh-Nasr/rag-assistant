@@ -19,9 +19,10 @@ Ein lokaler Assistent, der Fragen zu eigenen Dokumenten beantwortet.
 - Temperatur 0.3: sachlichere Antworten, passend für RAG.
 - think: false und num-predict: 300: schnellere, begrenzte Antworten.
 - SimpleVectorStore: Es ist keine separate Datenbank nötig, das ist gut zum Lernen. Später kann zum Beispiel PGvector verwendet werden.
+- Chunking (200 Token): Kleine Textstücke liefern genauere Treffer als ganze Dateien.
 
 ## Aktueller Stand
-Der Endpunkt /api/chat nimmt eine Frage entgegen und liefert die Antwort des lokalen Modells. Ein SimpleVectorStore ist als Bean eingerichtet (Klasse VectorStoreConfig). Er speichert die Vektoren im Arbeitsspeicher, nach einem Neustart sind sie weg. Als Nächstes werden die Dokumente aus dem Ordner docs eingelesen, in kleine Textstücke aufgeteilt und im Vector Store gespeichert.
+Der Endpunkt /api/chat nimmt eine Frage entgegen und liefert die Antwort des lokalen Modells. Beim Start liest die Klasse DocumentIngestion alle Markdown-Dateien aus dem Ordner docs, teilt sie in kleine Textstücke (Chunks) und speichert sie als Vektoren im SimpleVectorStore. Die Vektoren liegen im Arbeitsspeicher und werden bei jedem Start neu erzeugt. Als Nächstes wird die Suche im Vector Store mit dem Chat verbunden, damit die Antworten auf den Dokumenten beruhen.
 
 ## Aufgetretene Probleme
 - Maven-Import in IntelliJ schlug fehl. Lösung: das mitgelieferte Maven (Bundled) verwenden.
